@@ -1,5 +1,7 @@
 # PyBI Studio
 
+**Authors:** Bellil Mohamed Eldjaoued and Hennous Abderrahmene (ING4)
+
 A local, no-code tool to import, clean, explore, visualize and model any table. Built with Python and Streamlit.
 
 `import → profile → clean → visualize → filter → report → model → evaluate → export`
