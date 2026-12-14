@@ -49,6 +49,6 @@ Expected totals are calculated separately with the `csv`, `math` and `statistics
 | `pybi/ui` | pages, state and shared components |
 | `tests` | unit and end-to-end tests |
 | `sample_data` | three synthetic datasets and the script that creates them |
-| `docs` | **technical report** (`PyBI_Studio_Report.docx` and `.pdf`), feasibility report, master prompt, architecture and defense guide, prompt history |
+| `docs` | **technical report** (`PyBI_Studio_Report.docx` and `.pdf`), **prompt history** (`prompt_history.md`) and the report screenshots (`images`) |
 
 Your data stays on your computer. The app makes no request to an outside service.
