@@ -8,7 +8,7 @@ Three things could cost you marks. None of them is a missing feature:
 
 1. **Wrong numbers that look right.** This is the main technical risk, and the reason for most design choices below.
 2. **Not being able to explain the code.** Oral defense is 15% of the grade, and the jury may ask for a live modification.
-3. **The prompt report.** It is 10% of the grade and must contain your real prompts and your own changes. See `PROMPT_LOG.md`.
+3. **The prompt report.** It is 10% of the grade and must contain your real prompts and your own changes. See `prompt_history.md`.
 
 ## Your ideas, one by one
 
@@ -70,7 +70,7 @@ Loading is the slowest step because every distinct value is checked before a col
 | Risk | Level | What to do |
 |---|---|---|
 | You cannot explain a function in the defense | High | Read `ARCHITECTURE.md`, then change one thing yourself in each module |
-| Incomplete prompt report | High | Fill the empty fields in `PROMPT_LOG.md` now, while you remember |
+| Incomplete prompt report | High | Keep `prompt_history.md` complete: real prompts, your changes and test evidence |
 | Windows blocks a library | Seen on your computer | Use Anaconda. In your other Python 3.14, Windows Application Control blocks a scikit-learn file |
 | The jury brings a strange file | Medium | Reading options cover separator, decimal mark, date order and missing markers. Practise with a few files from the internet |
 | Very large files | Low | Everything is in memory. Uploads are limited to 200 MB |
