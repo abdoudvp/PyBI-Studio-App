@@ -1,0 +1,9 @@
+# Tested with Python 3.14, streamlit 1.58, pandas 3.0, scikit-learn 1.9 and plotly 6.7
+streamlit>=1.58
+pandas>=2.3,<4
+numpy>=2.0
+plotly>=6.7
+scikit-learn>=1.9
+openpyxl>=3.1
+pyarrow>=17
+pytest>=9.0

@@ -1,0 +1,26 @@
+[theme]
+base = "light"
+primaryColor = "#0b7a5f"
+backgroundColor = "#f3f6f5"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#12302b"
+borderColor = "#d5dfdc"
+font = "'Segoe UI', system-ui, sans-serif"
+baseRadius = "8px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#12302b"
+secondaryBackgroundColor = "#1d453e"
+textColor = "#e4efec"
+borderColor = "#1d453e"
+primaryColor = "#16866a"
+
+[server]
+maxUploadSize = 200
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
