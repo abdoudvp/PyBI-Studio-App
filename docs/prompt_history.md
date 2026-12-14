@@ -1,6 +1,6 @@
 ﻿# prompt history for PyBI Studio
 
-this is the real prompts i used to build PyBI Studio. the ai is claude opus 5.5. before the prompts i gave the ai one pdf, PyBI_Studio_Complete_Practical_Project_ING4.pdf, it is the full project description. the ai must follow it from the start. my english is simple and not perfect, so dont look for perfect words. read it from top to bottom. each prompt makes one part of the project. at the end of each prompt i write what it makes.
+this is the real prompts i used to build PyBI Studio. the ai is claude opus 5.5. before the prompts i gave the ai one pdf, PyBI_Studio_Complete_Practical_Project_ING4.pdf, it is the full project description. the ai must follow it from the start. my english is simple and not perfect, so dont look for perfect words. read it from top to bottom. each prompt makes one part of the project. at the end of each prompt i write what it makes. after the last prompt i also write what i did myself, what i checked, and what i learned.
 
 ## p1 the idea
 
@@ -61,3 +61,44 @@ result: sample_data and generate.py, tests conftest.py and test_app.py
 i tested in the browser and i saw smal problems. the histogram of a whole number column shows gaps that are not in the data, fix it to one bar for each whole number. a model with high accuracy but zero recall showed green arrows like it is good, fix it to warn me. the donut labels touch the title, fix the spacing. after each fix add a test for it. then write a readme that says how to run the app and a short demo. also make a report document that explains the app with screenshots and this list of prompts.
 
 result: fixes in charts.py and evaluation.py, readme, docs report
+
+## my part: what i accepted, refused or did myself
+
+the ai wrote the code files. the prompts above are exact and are not changed. this part is what i did myself or refused.
+
+- p1: i asked for what is possible and what is hard first, then build. the ai also made a separate master prompt file, but i did not send it back as a new prompt.
+- before p8: i sent a google gemini api key and a sample request. the ai started to connect the chat to gemini, and i stopped it before anything was saved with "ok keep it offline nvm". the chat stayed offline and the project has no key.
+- p10: i tested the app in the browser myself and found three defects: the histogram gaps, the green arrows on a useless model, and the donut labels touching the title. i asked for a test after each fix.
+- after p10, on github: the ai asked before uploading because the repository is public, and i answered "Keep public, push". the ai had also made a first repository and added itself as co-author of its first commit without asking, so i asked for a repository without it. the repository used now is PyBI-Studio-App.
+- after p10, check against the pdf: i asked the ai to compare the project with the assignment pdf. the report had no problem analysis, no requirements, no interface design and no module diagram, and i answered "Yes, do both". these parts were then added to the report.
+- after the report: we added our two names to the readme and to the report ourselves. we also removed the planning files that the assignment does not ask for (master prompt, feasibility report, architecture), so the docs folder has the report, this prompt history and the screenshots.
+
+## validation: how it was checked
+
+- python -m pytest: 222 tests, all of them pass.
+- the expected totals in the tests are computed separately with the csv, math and statistics modules, and the ml metrics are checked by hand, so the app is not checked against itself.
+- no leakage test: tests/test_ml.py, test_preprocessing_learns_nothing_from_the_test_set. it replaces the test rows with absurd values (1e6 and "Never seen before") and checks that the medians learned from the train rows and the model coefficients are exactly the same.
+- to confirm the leakage test can fail, the training code was changed on purpose to learn from all rows. two tests failed as expected, and the change was undone.
+- the order_id mean and the tab that went back to the first one were found while all 222 tests passed. automatic tests do not replace using the application.
+- results shown by the app: on the sales sample the logistic regression for returned gives accuracy 0.928 and recall 0, and the app warns that it is no better than the naive rule. on the industrial sensors sample the svc gives accuracy 0.933, and on the fault class the recall is 0.909.
+
+## reflection
+
+what i learned:
+
+- keep the original table untouched: cleaning is a list of steps replayed on the original data, and a step can be removed later.
+- compute every total in one place, so the kpi, the chart, the dashboard and the export always give the same number. and a sum over only missing values shows missing, not zero.
+- no leakage: split first, then fit the imputation, the encoding and the scaling only on the train rows, inside a sklearn pipeline. even when the test rows are garbage, what was learned stays the same.
+- always compare the model with a naive baseline. accuracy 0.928 with recall 0 on the returned column of the sales sample means the model is useless, and the app must say it clearly instead of showing green arrows.
+- not every column is a number: ids like 00123 stay text, big integers dont go through float, and an id column is never averaged, even when the rows repeat.
+- expected problems raise a readable PyBIError and the rest of the page keeps working.
+- tests alone are not enough. using the application found the order_id mean, the green arrows, the histogram gaps, the download button and the open tab.
+- do not trust the ai blindly: it added itself as co-author of the first commit, it started to connect the chat to gemini when i sent a key, and its first report was missing parts. i had to read the result and say no.
+
+what is still a risk or a limit:
+
+- one table at a time, no join between tables. all data is in memory and uploads are limited to 200 MB. there is no database server.
+- the chat understands a fixed vocabulary in english and a little french.
+- the interface was checked only in chromium browsers on a computer. it was not checked on a phone, or in firefox or safari.
+- the sample data is synthetic, so the scores show the method and not real machines. svc cost grows fast with the number of rows, and the app warns above 10,000 training rows.
+- on windows, application control blocked scikit-learn in a separately installed python once. the readme says to use the anaconda python in this case.
